@@ -28,3 +28,15 @@
 @media(max-width:520px){.boards-stage.online{gap:8px;grid-template-columns:minmax(0,.58fr) minmax(0,1fr)}.room-status{grid-template-columns:1fr}.room-code-display{padding:0 0 7px;border-right:0;border-bottom:1px solid rgba(105,227,189,.2)}.room-status-side{flex-wrap:wrap;justify-content:center}.opponent-board{border-radius:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .cell.line-preview{box-shadow:inset 0 0 0 2px rgba(255,200,102,.98),0 0 12px rgba(255,200,102,.34)!important}.cell.preview.line-preview{background:var(--piece-color);opacity:.9}
+/* Dragging and feedback */
+#game{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.drag-ghost{left:0;top:0;will-change:transform}
+.cell{transition:transform .08s ease,opacity .08s ease}
+.piece.stuck{opacity:.38}
+.piece.stuck.dragging{opacity:.2}
+.spark{position:absolute;z-index:2;pointer-events:none;border-radius:clamp(4px,1.3vw,9px)}
+.toast{z-index:3}
+/* Keep the button's space so choosing a shape never moves the board */
+.deselect.hidden{display:block;visibility:hidden}
+.mode-card.hidden{display:none}
+.mint .mode-icon{background:var(--mint)}
